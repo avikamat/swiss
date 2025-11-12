@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Bank | Private Banking & Wealth Management</title>
+    <meta name="description" content="A fictional Swiss Bank website for an educational project, showcasing private banking services and financial tools.">
+    <style>
+        /*
+        * CSS STYLESHEET
+        * Fictional Swiss-Inspired Aesthetic
+        */
+
+        /* Color Palette */
+        :root {
+            --color-navy: #032B44; /* Restrained Navy */
+            --color-slate: #1D3557; /* Deep Slate */
+            --color-gold: #C0A04C; /* Soft Gold Accent */
+            --color-white: #FFFFFF;
+            --color-light-gray: #F4F7F9;
+            --color-text-dark: #333333;
+            --color-text-light: #666666;
+
+            /* Typography */
+            --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family-sans);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            background-color: var(--color-light-gray);
+        }
+
+        a {
+            color: var(--color-navy);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--color-slate);
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+        }
+
+        h1 { font-size: 2.5em; }
+        h2 { font-size: 2em; border-bottom: 2px solid var(--color-light-gray); padding-bottom: 0.2em; }
+        h3 { font-size: 1.5em; }
+        h4 { font-size: 1.2em; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-navy);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-slate);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background-color: var(--color-white);
+            color: var(--color-navy);
+            border-color: var(--color-navy);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-light-gray);
+            border-color: var(--color-slate);
+            color: var(--color-slate);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+        }
+
+        .btn-gold {
+            background-color: var(--color-gold);
+            color: var(--color-navy);
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.1);
+            text-decoration: none;
+        }
+
+        /* Card Component */
+        .card {
+            background-color: var(--color-white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--color-gold);
+            overflow: hidden;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Form Styling */
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-family-sans);
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--color-navy);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(3, 43, 68, 0.1);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo a {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-svg {
+            width: 30px;
+            height: 30px;
+            margin-right: 8px;
+            fill: var(--color-gold);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--color-slate);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--color-navy);
+            border-bottom: 3px solid var(--color-gold);
+            text-decoration: none;
+        }
+
+        /* Mobile Menu (Hidden by default) */
+        .mobile-menu-icon {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-navy);
+        }
+
+        /* DEMO Watermark REMOVED */
+
+        /* Hero Section */
+        #home {
+            background-color: var(--color-navy);
+            color: var(--color-white);
+            padding: 5rem 1rem;
+            text-align: center;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23032b44' fill-opacity='1' d='M0,192L48,176C96,160,192,128,288,149.3C384,171,480,245,576,261.3C672,277,768,235,864,192C960,149,1056,107,1152,106.7C1248,107,1344,149,1392,170.7L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-position: bottom;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        #home h1 {
+            color: var(--color-gold);
+            font-size: 3.5em;
+            margin-bottom: 0.1em;
+        }
+
+        #home p {
+            font-size: 1.25em;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .home-disclaimer {
+            background-color: rgba(192, 160, 76, 0.15);
+            color: var(--color-gold);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Account Card Styling */
+        .account-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-light-gray) 100%);
+            border-left: 5px solid var(--color-navy);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .account-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .account-card h3 {
+            color: var(--color-navy);
+            margin-bottom: 0;
+        }
+
+        .account-balance {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--color-slate);
+            margin: 0.5rem 0;
+        }
+
+        .account-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.9em;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .detail-label { font-weight: bold; color: var(--color-text-dark); }
+        .detail-value { text-align: right; }
+
+        /* Transfer Form */
+        #transfer-section {
+            padding: 1.5rem;
+            background-color: var(--color-white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Products Page */
+        .product-card {
+            border-left: 5px solid var(--color-gold);
+        }
+
+        .product-card h3 {
+            color: var(--color-gold);
+        }
+
+        .product-features li {
+            list-style: none;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            color: var(--color-navy);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Calculators */
+        .calculator-output {
+            background-color: var(--color-light-gray);
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            font-size: 1.1em;
+        }
+
+        /* Gullak vs Bank */
+        .comparison-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .comparison-box {
+            background-color: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .comparison-box h4 {
+            color: var(--color-navy);
+        }
+
+        .final-amount {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--color-gold);
+            margin: 0.5rem 0;
+        }
+
+        /* Canvas Chart Styling */
+        #gullak-chart {
+            background-color: var(--color-white);
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        /* KYC Verification */
+        .kyc-metadata {
+            background-color: var(--color-light-gray);
+            border: 1px dashed #ccc;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        /* Contact & Support */
+        .support-ticket {
+            background-color: var(--color-white);
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--color-navy);
+            margin-top: 1rem;
+        }
+
+        /* Map SVG for Branches */
+        #swiss-map-svg {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .branch-marker {
+            cursor: pointer;
+            fill: var(--color-navy);
+            stroke: var(--color-gold);
+            stroke-width: 2;
+        }
+
+        .branch-marker:hover {
+            fill: var(--color-gold);
+            transform: scale(1.2);
+            transform-origin: center;
+        }
+
+        .branch-info {
+            background-color: var(--color-white);
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            margin-top: 1rem;
+            border-left: 5px solid var(--color-gold);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-slate);
+            color: var(--color-white);
+            padding: 2rem 0;
+            margin-top: 2rem;
+            font-size: 0.9em;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1 1 200px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: var(--color-gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+            padding: 0.2rem 0;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+        .legal-disclaimer {
+            width: 100%;
+            text-align: center;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-gold);
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        
+        .project-credit {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* T&C / Privacy */
+        .legal-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: var(--color-white);
+            border-radius: 8px;
+        }
+
+        .legal-section h3 {
+            color: var(--color-navy);
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 0.5rem;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .fee-table th, .fee-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        .fee-table th {
+            background-color: var(--color-light-gray);
+            color: var(--color-navy);
+            font-weight: bold;
+        }
+
+        /* Cookie Banner */
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--color-slate);
+            color: var(--color-white);
+            padding: 1rem;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #cookie-banner p {
+            margin: 0;
+        }
+
+        #cookie-banner button {
+            background-color: var(--color-gold);
+            color: var(--color-navy);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #cookie-banner button:hover {
+            background-color: #e0c889;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .gold-text { color: var(--color-gold); }
+        .navy-text { color: var(--color-navy); }
+
+        /* Print Styles for PDF Simulation */
+        @media print {
+            body { background-color: var(--color-white); color: #000; }
+            header, footer, nav, .demo-watermark, #cookie-banner { display: none !important; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            h1, h2, h3, h4 { color: #000 !important; }
+
+            .printable-statement-container {
+                page-break-before: always;
+                border: 1px solid #000;
+                padding: 20px;
+            }
+        }
+
+        /* Presentation Mode */
+        body.presentation-mode {
+            font-size: 1.25em; /* Increase base font size */
+        }
+        body.presentation-mode h1 { font-size: 4em; }
+        body.presentation-mode h2 { font-size: 3em; }
+        body.presentation-mode h3 { font-size: 2em; }
+        body.presentation-mode footer { display: none; }
+        body.presentation-mode header { padding: 1.5rem 0; }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0.75rem 1rem;
+            }
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px; /* Adjust based on header height */
+                right: 0;
+                width: 100%;
+                background-color: var(--color-white);
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 1rem;
+            }
+            nav.active {
+                display: flex;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .mobile-menu-icon {
+                display: block;
+            }
+            #home h1 {
+                font-size: 2.5em;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .comparison-results {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+            .footer-section {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body id="body-main">
+
+    <script type="application/json" id="demo-meta">
+        { "name":"Swiss Bank (Fictional)", "founded":"1888", "legal":"Fictional for Education", "disclaimer":"Not a real bank" }
+    </script>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo" role="banner">
+                <a href="#home" id="site-logo">
+                    <svg class="logo-svg" viewBox="0 0 24 24" aria-labelledby="logo-title" role="img">
+                        <title id="logo-title">Swiss Bank Logo</title>
+                        <path d="M12 4l-8 16h16z" fill="var(--color-navy)" stroke="var(--color-gold)" stroke-width="0.5"/>
+                        <path d="M11 10h2v8h-2z" fill="var(--color-gold)"/>
+                        <path d="M8 13h8v-2h-8z" fill="var(--color-gold)"/>
+                    </svg>
+                    Swiss Bank
+                </a>
+            </div>
+            <nav id="main-nav">
+                <ul id="nav-list" role="menu">
+                    <li role="presentation"><a href="#home" onclick="navigate(this, 'home')" aria-current="page" role="menuitem" data-en="Home" data-fr="Accueil" data-de="Startseite">Home</a></li>
+                    <li role="presentation"><a href="#accounts" onclick="navigate(this, 'accounts')" role="menuitem" data-en="Accounts" data-fr="Comptes" data-de="Konten">Accounts</a></li>
+                    <li role="presentation"><a href="#products" onclick="navigate(this, 'products')" role="menuitem" data-en="Products" data-fr="Produits" data-de="Produkte">Products</a></li>
+                    <li role="presentation"><a href="#calculators" onclick="navigate(this, 'calculators')" role="menuitem" data-en="Calculators" data-fr="Calculateurs" data-de="Rechner">Calculators</a></li>
+                    <li role="presentation"><a href="#compare" onclick="navigate(this, 'compare')" role="menuitem" data-en="Compare" data-fr="Comparer" data-de="Vergleich">Compare</a></li>
+                    <li role="presentation"><a href="#legal" onclick="navigate(this, 'legal')" role="menuitem" data-en="T&C & Privacy" data-fr="C&G & Confidentialité" data-de="AGB & Datenschutz">T&C & Privacy</a></li>
+                    <li role="presentation"><a href="#contact" onclick="navigate(this, 'contact')" role="menuitem" data-en="Contact" data-fr="Contact" data-de="Kontakt">Contact</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <select id="lang-toggle" aria-label="Language selection">
+                    <option value="en">EN</option>
+                    <option value="fr">FR</option>
+                    <option value="de">DE</option>
+                </select>
+                <button id="presentation-mode-toggle" class="btn btn-secondary" aria-label="Toggle Presentation Mode (Larger Text)">P-Mode</button>
+                <div class="mobile-menu-icon" id="mobile-menu-btn" role="button" aria-expanded="false" aria-controls="main-nav" tabindex="0">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <main id="content-area">
+        </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>Swiss Bank</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigate(this, 'home')">Home</a></li>
+                    <li><a href="#accounts" onclick="navigate(this, 'accounts')">Accounts</a></li>
+                    <li><a href="#products" onclick="navigate(this, 'products')">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#legal" onclick="navigate(this, 'legal')">Terms & Conditions</a></li>
+                    <li><a href="#legal" onclick="navigate(this, 'legal')">Privacy Policy</a></li>
+                    <li><a href="#" id="reset-demo-footer" class="gold-text">Reset Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#contact" onclick="navigate(this, 'contact')">Contact Form</a></li>
+                    <li><a href="#contact" onclick="navigate(this, 'contact')">Find a Branch</a></li>
+                    <li><a href="#" id="session-timeout-mock">Session Timeout Warning</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Security & Disclaimers</h4>
+                <p>Security Features: 2FA Enabled (On-Screen OTP), Data Stored Locally.</p>
+                <p>Governing Law: Fictional Canton - Demo Jurisdiction.</p>
+                <p class="project-credit">Developed by: Honnesh and Keshav</p>
+            </div>
+            <div class="legal-disclaimer" id="footer-disclaimer">
+                SWISS BANK (FICTIONAL) — This site is a project created for educational purposes. **Not a real financial institution.** Do not use for real banking or share personal financial data.
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookie-banner" role="dialog" aria-live="polite" style="display:none;">
+        <p>We use cookies for analytics and preferences. Do you consent to their use?</p>
+        <div>
+            <button id="cookie-accept" aria-label="Accept cookies">Accept</button>
+            <button id="cookie-decline" aria-label="Decline cookies">Decline</button>
+        </div>
+    </div>
+
+    <div id="reset-modal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3000;">
+        <div style="background: white; margin: 10% auto; padding: 20px; border-radius: 8px; max-width: 400px; text-align: center;">
+            <h3 class="navy-text">Reset Account Data?</h3>
+            <p>This will clear all local data (accounts, transactions, KYC, messages) and restore the initial sample data. Are you sure?</p>
+            <div style="margin-top: 15px; display: flex; justify-content: space-around;">
+                <button id="reset-confirm" class="btn btn-primary">Yes, Reset</button>
+                <button id="reset-cancel" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="timeout-modal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(192, 160, 76, 0.5); z-index: 4000;">
+        <div style="background: white; margin: 15% auto; padding: 30px; border-radius: 8px; max-width: 400px; text-align: center; border: 5px solid var(--color-gold);">
+            <h3 class="navy-text">Session Timeout Warning!</h3>
+            <p>Your secure session will expire in 10 seconds due to inactivity. Please click 'Stay Logged In' to continue.</p>
+            <p style="font-size: 0.8em; color: red;">Note: This is a simulation.</p>
+            <div style="margin-top: 20px;">
+                <button id="timeout-dismiss" class="btn btn-primary">Stay Logged In</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /*
+        * JAVASCRIPT & APPLICATION LOGIC
+        * All logic is self-contained and uses standard browser APIs (localStorage)
+        */
+
+        const DEFAULT_PAGE = 'home';
+        const CONTENT_AREA = document.getElementById('content-area');
+        const NAV_LIST = document.getElementById('nav-list');
+        const MOBILE_MENU_BTN = document.getElementById('mobile-menu-btn');
+        const MAIN_NAV = document.getElementById('main-nav');
+        const LANG_TOGGLE = document.getElementById('lang-toggle');
+        const PRESENTATION_MODE_TOGGLE = document.getElementById('presentation-mode-toggle');
+
+        // --- DATA SETUP ---
+        const DEMO_ACCOUNTS_INITIAL = [
+            {
+                id: '1',
+                type: 'Major Savings (Primary)',
+                accountNumber: 'CH-87 0900 0000 1234 5678 9',
+                balance: 150000.50, // Initial Balance
+                interestRate: 0.045, // 4.5% APY
+                transactions: [
+                    { id: 1, date: '2025-10-25', description: 'Initial Deposit', amount: 150000.50, type: 'Credit' },
+                    { id: 2, date: '2025-11-01', description: 'Monthly Interest Payment', amount: 562.50, type: 'Credit' },
+                ]
+            },
+            {
+                id: '2',
+                type: 'Minor Youth (Gullak Scheme)',
+                accountNumber: 'CH-87 0900 0000 9876 5432 1',
+                balance: 4500.75, // Initial Balance
+                interestRate: 0.038, // 3.8% APY
+                transactions: [
+                    { id: 101, date: '2025-10-20', description: 'Initial Setup', amount: 1000.00, type: 'Credit' },
+                    { id: 102, date: '2025-10-27', description: 'Micro-Savings Transfer', amount: 50.00, type: 'Credit' },
+                    { id: 103, date: '2025-11-05', description: 'Online Purchase', amount: -25.50, type: 'Debit' },
+                ]
+            },
+            {
+                id: '3',
+                type: 'Senior Fixed Deposit (Retirement)',
+                accountNumber: 'CH-87 0900 0000 0000 1122 3',
+                balance: 35000.00, // Initial Balance
+                interestRate: 0.052, // 5.2% APY (Higher for FD/Senior)
+                transactions: [
+                    { id: 201, date: '2025-10-15', description: 'Fixed Deposit Start', amount: 35000.00, type: 'Credit' },
+                ]
+            }
+        ];
+
+        const DEMO_CONTACTS_INITIAL = [
+            { id: 1, date: '2025-11-01', name: 'Client A', subject: 'Account Opening Inquiry', status: 'Closed' },
+            { id: 2, date: '2025-11-10', name: 'Client B', subject: 'Transfer Issue', status: 'Open' },
+        ];
+        // --- END DATA SETUP ---
+
+        /**
+         * Local Storage Management
+         */
+        const getDemoData = (key, initial) => {
+            const data = localStorage.getItem(key);
+            if (!data) {
+                // Initialize local storage if empty
+                localStorage.setItem(key, JSON.stringify(initial));
+                return initial;
+            }
+            return JSON.parse(data);
+        };
+
+        const saveDemoData = (key, data) => {
+            localStorage.setItem(key, JSON.stringify(data));
+        };
+
+        const getAccounts = () => getDemoData('atb_accounts', DEMO_ACCOUNTS_INITIAL);
+        const saveAccounts = (accounts) => saveDemoData('atb_accounts', accounts);
+
+        const getContacts = () => getDemoData('atb_contacts', DEMO_CONTACTS_INITIAL);
+        const saveContacts = (contacts) => saveDemoData('atb_contacts', contacts);
+
+        const getKYCData = () => getDemoData('atb_kyc', null);
+        const saveKYCData = (data) => saveDemoData('atb_kyc', data);
+
+        const getCookieConsent = () => localStorage.getItem('atb_cookie_consent');
+        const setCookieConsent = (value) => localStorage.setItem('atb_cookie_consent', value);
+
+        const getSecureMessages = () => getDemoData('atb_secure_messages', [
+            { id: 1, sender: 'Support', content: 'Welcome to the Secure Messaging Area. All messages are stored locally.', timestamp: new Date().toLocaleString() }
+        ]);
+        const saveSecureMessages = (messages) => saveDemoData('atb_secure_messages', messages);
+
+
+        /**
+         * Core Functionality
+         */
+
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            }).format(amount);
+        };
+
+        const calculateMonthlyInterest = (balance, rate) => {
+            // Simple monthly compounding approximation: Balance * (APY / 12)
+            return (balance * (rate / 12)).toFixed(2);
+        };
+
+        const resetDemoData = () => {
+            localStorage.removeItem('atb_accounts');
+            localStorage.removeItem('atb_contacts');
+            localStorage.removeItem('atb_kyc');
+            localStorage.removeItem('atb_secure_messages');
+            localStorage.removeItem('atb_presentation_mode');
+            window.location.hash = ''; // Return to home
+            window.location.reload();
+        };
+
+        /**
+         * Navigation & Routing
+         */
+        const router = {
+            home: renderHomePage,
+            accounts: renderAccountsPage,
+            products: renderProductsPage,
+            calculators: renderCalculatorsPage,
+            compare: renderComparisonPage,
+            legal: renderLegalPage,
+            contact: renderContactPage
+        };
+
+        const navigate = (element, page, event = null) => {
+            if (event) event.preventDefault();
+
+            // Update URL Hash and History
+            window.location.hash = page;
+
+            // Highlight active link
+            NAV_LIST.querySelectorAll('a').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (element) element.classList.add('active');
+
+            // Render content
+            const renderFunction = router[page] || router[DEFAULT_PAGE];
+            renderFunction();
+            if (MAIN_NAV.classList.contains('active')) {
+                MAIN_NAV.classList.remove('active'); // Close mobile menu
+                MOBILE_MENU_BTN.setAttribute('aria-expanded', 'false');
+            }
+        };
+
+        const handleHashChange = () => {
+            const hash = window.location.hash.replace('#', '');
+            const page = hash || DEFAULT_PAGE;
+            const link = document.querySelector(`nav a[href="#${page}"]`);
+            navigate(link, page);
+        };
+
+        /**
+         * Page Rendering Functions
+         */
+
+        // --- 1. HOME PAGE ---
+        function renderHomePage() {
+            CONTENT_AREA.innerHTML = `
+                <section id="home" class="text-center">
+                    <div class="container">
+                        <h1 id="home-title">Swiss Bank</h1>
+                        <p id="home-subtitle">Precision, Discretion, and Stability in Private Banking and Wealth Management.</p>
+                        <a href="#accounts" onclick="navigate(this, 'accounts')" class="btn btn-gold btn-lg" aria-label="Explore Accounts">Explore Accounts</a>
+                        <div class="home-disclaimer">
+                            <p><strong>Fictional Website:</strong> This site is for an educational project and is not a real financial institution.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="container mt-3">
+                    <h2>Our Ethos</h2>
+                    <p class="mb-3">At Swiss Bank, we uphold the core values of private banking: **Precision, Discretion, and Stability**. This site showcases sophisticated wealth management tools and robust security protocols (all simulated locally) for educational purposes.</p>
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3>Precision</h3>
+                            <p>Transparent reporting and accurate, on-demand portfolio updates (based on local data).</p>
+                        </div>
+                        <div class="card">
+                            <h3>Discretion</h3>
+                            <p>Client data is handled with the utmost care (stored only in your browser's local storage for this project).</p>
+                        </div>
+                        <div class="card">
+                            <h3>Stability</h3>
+                            <p>Account balances and data are consistent across sessions until you choose to reset the data.</p>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // --- 2. ACCOUNTS DASHBOARD PAGE ---
+        function renderAccountsPage() {
+            const accounts = getAccounts();
+            let accountsHtml = accounts.map(account => `
+                <div class="card account-card" data-account-id="${account.id}" aria-labelledby="account-type-${account.id}">
+                    <div class="account-card-header">
+                        <h3 id="account-type-${account.id}">${account.type}</h3>
+                        <span class="gold-text" style="font-size: 1.5em;">&#9733;</span>
+                    </div>
+                    <div role="group" aria-label="Account Balance">
+                        <p>Current Balance</p>
+                        <p class="account-balance" aria-live="polite">${formatCurrency(account.balance)}</p>
+                    </div>
+                    <div class="account-details-grid">
+                        <span class="detail-label">Account Number:</span>
+                        <span class="detail-value">${account.accountNumber}</span>
+                        <span class="detail-label">APY:</span>
+                        <span class="detail-value">${(account.interestRate * 100).toFixed(2)}%</span>
+                        <span class="detail-label">Monthly Interest Earned:</span>
+                        <span class="detail-value">${formatCurrency(calculateMonthlyInterest(account.balance, account.interestRate))}</span>
+                    </div>
+                    <button class="btn btn-secondary view-details-btn" data-account-id="${account.id}" aria-controls="transactions-list-${account.id}">View Details & Statement</button>
+                    <div id="transactions-list-${account.id}" class="mt-3" style="display: none;">
+                        <h4>Recent Transactions</h4>
+                        <table style="width:100%; font-size: 0.85em; margin-top: 10px;">
+                            <thead><tr><th>Date</th><th>Description</th><th style="text-align:right;">Amount</th><th>Type</th></tr></thead>
+                            <tbody>
+                                ${account.transactions.slice(-5).reverse().map(t => `
+                                    <tr>
+                                        <td>${t.date}</td>
+                                        <td>${t.description}</td>
+                                        <td style="text-align:right; color: ${t.amount > 0 ? 'green' : 'red'};">${formatCurrency(t.amount)}</td>
+                                        <td>${t.type}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <button class="btn btn-gold mt-2" onclick="printAccountStatement('${account.id}')">Generate 'Save as PDF' Statement</button>
+                    </div>
+                </div>
+            `).join('');
+
+            CONTENT_AREA.innerHTML = `
+                <section class="container">
+                    <h2>Accounts Dashboard</h2>
+                    <p class="mb-3">Welcome to your account overview. All balances, transactions, and rates are for **educational purposes only** and are stored locally in your browser.</p>
+                    <button id="reset-demo-header" class="btn btn-secondary mb-3">Reset Data</button>
+
+                    <div class="grid-3">
+                        ${accountsHtml}
+                    </div>
+
+                    <hr class="mt-3 mb-3">
+
+                    <div id="transfer-section" class="card">
+                        <h3>Secure Fund Transfer</h3>
+                        <form id="transfer-form">
+                            <p class="gold-text" role="alert">**Note:** This is a simulated transfer and does not involve real money or networks.</p>
+
+                            <div>
+                                <label for="source-account">From Account</label>
+                                <select id="source-account" required>
+                                    ${accounts.map(a => `<option value="${a.id}">${a.type} (${a.accountNumber.slice(-4)})</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="target-account">To Account</label>
+                                <select id="target-account" required>
+                                    ${accounts.map(a => `<option value="${a.id}">${a.type} (${a.accountNumber.slice(-4)})</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="transfer-amount">Amount (USD)</label>
+                                <input type="number" id="transfer-amount" min="1.00" step="0.01" required placeholder="e.g., 500.00" aria-describedby="amount-help">
+                                <small id="amount-help">Max transfer amount: $10,000.00</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Execute Transfer</button>
+                            <p id="transfer-status" role="alert" style="margin-top: 10px; font-weight: bold;"></p>
+                        </form>
+                    </div>
+                </section>
+            `;
+
+            // Add event listeners
+            document.getElementById('transfer-form').addEventListener('submit', handleTransfer);
+            document.getElementById('reset-demo-header').addEventListener('click', () => openResetModal());
+            document.querySelectorAll('.view-details-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const accountId = e.target.getAttribute('data-account-id');
+                    const detailsDiv = document.getElementById(`transactions-list-${accountId}`);
+                    const isVisible = detailsDiv.style.display !== 'none';
+                    detailsDiv.style.display = isVisible ? 'none' : 'block';
+                    e.target.textContent = isVisible ? 'View Details & Statement' : 'Hide Details';
+                    e.target.setAttribute('aria-expanded', !isVisible);
+                });
+            });
+        }
+
+        function handleTransfer(e) {
+            e.preventDefault();
+            const sourceId = document.getElementById('source-account').value;
+            const targetId = document.getElementById('target-account').value;
+            const amount = parseFloat(document.getElementById('transfer-amount').value);
+            const statusEl = document.getElementById('transfer-status');
+            const accounts = getAccounts();
+
+            const sourceAccount = accounts.find(a => a.id === sourceId);
+            const targetAccount = accounts.find(a => a.id === targetId);
+
+            if (sourceId === targetId) {
+                statusEl.textContent = 'Error: Cannot transfer to the same account.';
+                statusEl.style.color = 'red';
+                return;
+            }
+
+            if (amount <= 0 || amount > 10000 || isNaN(amount)) {
+                statusEl.textContent = 'Error: Invalid amount. Max transfer: $10,000.00.';
+                statusEl.style.color = 'red';
+                return;
+            }
+
+            if (sourceAccount.balance < amount) {
+                statusEl.textContent = 'Error: Insufficient funds.';
+                statusEl.style.color = 'red';
+                return;
+            }
+
+            // Simulate the transaction
+            sourceAccount.balance -= amount;
+            targetAccount.balance += amount;
+
+            const now = new Date().toISOString().split('T')[0];
+            const transactionId = Math.floor(Math.random() * 1000000);
+
+            sourceAccount.transactions.push({
+                id: transactionId,
+                date: now,
+                description: `Transfer to ${targetAccount.type}`,
+                amount: -amount,
+                type: 'Debit'
+            });
+
+            targetAccount.transactions.push({
+                id: transactionId + 1,
+                date: now,
+                description: `Transfer from ${sourceAccount.type}`,
+                amount: amount,
+                type: 'Credit'
+            });
+
+            saveAccounts(accounts);
+            renderAccountsPage(); // Re-render to show updated balances
+            statusEl.textContent = `Success! Transfer of ${formatCurrency(amount)} from ${sourceAccount.type} to ${targetAccount.type} completed.`;
+            statusEl.style.color = 'green';
+        }
+
+        function printAccountStatement(accountId) {
+            const accounts = getAccounts();
+            const account = accounts.find(a => a.id === accountId);
+
+            if (!account) return;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Account Statement - ${account.type}</title>
+                    <style>
+                        ${document.querySelector('style').innerHTML}
+                        .printable-statement-container {
+                            font-family: var(--font-family-sans);
+                            padding: 20px;
+                            max-width: 800px;
+                            margin: 0 auto;
+                        }
+                        h1 { color: var(--color-navy); border-bottom: 2px solid var(--color-gold); padding-bottom: 10px; }
+                        h2 { font-size: 1.2em; color: var(--color-slate); }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+                        th { background-color: var(--color-light-gray); }
+                        .disclaimer-print { margin-top: 20px; padding: 10px; border: 1px dashed red; color: red; }
+                    </style>
+                </head>
+                <body>
+                    <div class="printable-statement-container">
+                        <h1>SWISS BANK (FICTIONAL)</h1>
+                        <h2>Account Statement: ${account.type}</h2>
+                        <p><strong>Account Holder:</strong> Client Name</p>
+                        <p><strong>Account Number:</strong> ${account.accountNumber}</p>
+                        <p><strong>Statement Date:</strong> ${new Date().toLocaleDateString()}</p>
+                        
+                        <h3 style="margin-top: 20px;">Summary</h3>
+                        <table>
+                            <tr><td>Starting Balance:</td><td>${formatCurrency(account.balance - account.transactions.reduce((sum, t) => sum + t.amount, 0))}</td></tr>
+                            <tr><td><strong>Current Balance:</strong></td><td><strong>${formatCurrency(account.balance)}</strong></td></tr>
+                            <tr><td>APY:</td><td>${(account.interestRate * 100).toFixed(2)}%</td></tr>
+                        </table>
+
+                        <h3 style="margin-top: 20px;">Transactions</h3>
+                        <table>
+                            <thead><tr><th>Date</th><th>Description</th><th style="text-align:right;">Amount</th><th>Type</th></tr></thead>
+                            <tbody>
+                                ${account.transactions.reverse().map(t => `
+                                    <tr>
+                                        <td>${t.date}</td>
+                                        <td>${t.description}</td>
+                                        <td style="text-align:right; color: ${t.amount > 0 ? 'green' : 'red'};">${formatCurrency(t.amount)}</td>
+                                        <td>${t.type}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+
+                        <div class="disclaimer-print">
+                            *** EDUCATIONAL PROJECT NOTICE *** This statement is generated by the Fictional Swiss Bank website and does not represent real financial transactions.
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // --- 3. PRODUCTS PAGE ---
+        function renderProductsPage() {
+            const products = [
+                {
+                    name: 'Major Savings (Primary)',
+                    apy: '4.5%',
+                    minDeposit: '$5,000',
+                    term: 'Ongoing',
+                    benefits: ['Flexible access', 'High-liquidity', 'Integrated with all services'],
+                    persona: 'Adult users needing a primary, high-interest account.',
+                    category: 'Major'
+                },
+                {
+                    name: 'Private Wealth Savings',
+                    apy: '5.0%+',
+                    minDeposit: '$50,000',
+                    term: 'Ongoing',
+                    benefits: ['Premium rates', 'Dedicated wealth advisor', 'Priority support access'],
+                    persona: 'High-net-worth individuals seeking premium returns.',
+                    category: 'Major'
+                },
+                {
+                    name: 'Fixed Deposit (Term Deposit)',
+                    apy: '5.2%',
+                    minDeposit: '$10,000',
+                    term: '1, 3, or 5 years',
+                    benefits: ['Highest APY', 'Predictable return', 'Ideal for long-term goals'],
+                    persona: 'Users willing to lock in funds for a fixed period for better returns.',
+                    category: 'Major, Senior'
+                },
+                {
+                    name: 'Gullak Micro-Savings (Youth)',
+                    apy: '3.8%',
+                    minDeposit: '$100',
+                    term: 'Ongoing',
+                    benefits: ['Easy, small deposits', 'Educational tool', 'No maintenance fees'],
+                    persona: 'Minor/Youth users learning to save or those who prefer small, frequent savings.',
+                    category: 'Minor'
+                },
+                {
+                    name: 'Retirement (Senior) Scheme',
+                    apy: '4.8%',
+                    minDeposit: '$1,000',
+                    term: 'Up to age 65',
+                    benefits: ['Tax benefits', 'Stable, long-term growth', 'Tailored for retirement needs'],
+                    persona: 'Senior users or those planning for a robust retirement portfolio.',
+                    category: 'Senior'
+                }
+            ];
+
+            const categories = {
+                Major: 'Designed for adult primary account holders. Focus on high liquidity and advanced features.',
+                Minor: 'Educational and flexible accounts for youth and minors, emphasizing easy saving and low minimums.',
+                Senior: 'Stable, high-yield options tailored for retirement and wealth preservation for older clients.'
+            };
+
+            let productsHtml = products.map(p => `
+                <div class="card product-card">
+                    <h3>${p.name} <span style="font-size:0.8em; color: var(--color-slate);">(${p.category})</span></h3>
+                    <p><strong>APY:</strong> <span class="gold-text">${p.apy}</span></p>
+                    <p><strong>Min. Deposit:</strong> ${p.minDeposit}</p>
+                    <p><strong>Term:</strong> ${p.term}</p>
+                    <p>${p.persona}</p>
+                    <h4>Key Benefits:</h4>
+                    <ul class="product-features">
+                        ${p.benefits.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            let categoriesHtml = Object.keys(categories).map(cat => `
+                <div class="card" style="border-left-color: var(--color-navy);">
+                    <h4>${cat} Schemes</h4>
+                    <p>${categories[cat]}</p>
+                    <p><strong>Recommended Products:</strong> ${products.filter(p => p.category.includes(cat)).map(p => p.name).join(', ')}</p>
+                </div>
+            `).join('');
+
+            CONTENT_AREA.innerHTML = `
+                <section class="container">
+                    <h2>Products & Schemes</h2>
+                    <p class="mb-3">Explore our range of wealth management products across various client segments (Major, Minor, Senior).</p>
+
+                    <h3>Client Segments (Schemes)</h3>
+                    <div class="grid-3 mb-3">
+                        ${categoriesHtml}
+                    </div>
+
+                    <hr class="mt-3 mb-3">
+
+                    <h3>Product Catalogue</h3>
+                    <div class="grid-3">
+                        ${productsHtml}
+                    </div>
+                </section>
+            `;
+        }
+
+        // --- 4. CALCULATORS PAGE ---
+        function renderCalculatorsPage() {
+            CONTENT_AREA.innerHTML = `
+                <section class="container">
+                    <h2>Financial Calculators</h2>
+                    <p class="mb-3">Use these interactive tools to project potential growth of your investments. All calculations are performed client-side and are for informational purposes only.</p>
+
+                    <div class="card mb-3">
+                        <h3>Savings Growth Calculator (Compound Monthly)</h3>
+                        <form id="savings-calc-form" class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                            <div><label for="initial-deposit">Initial Deposit ($)</label><input type="number" id="initial-deposit" value="1000" min="0" required></div>
+                            <div><label for="monthly-deposit">Monthly Deposit ($)</label><input type="number" id="monthly-deposit" value="100" min="0" required></div>
+                            <div><label for="annual-rate">Annual Rate (%)</label><input type="number" id="annual-rate" value="4.5" min="0.01" max="20" step="0.01" required></div>
+                            <div><label for="years">Term (Years)</label><input type="number" id="years" value="10" min="1" max="50" required></div>
+                            <div style="grid-column: span 1 / auto; align-self: end;"><button type="submit" class="btn btn-primary" style="width: 100%;">Calculate</button></div>
+                        </form>
+                        <div id="savings-calc-output" class="calculator-output" style="display:none;"></div>
+                        <button id="savings-pdf-btn" class="btn btn-secondary mt-2" style="display:none;">Generate PDF Report</button>
+                    </div>
+
+                    <div class="card mb-3">
+                        <h3>Fixed Deposit Return</h3>
+                        <form id="fd-calc-form" class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                            <div><label for="fd-principal">Principal ($)</label><input type="number" id="fd-principal" value="10000" min="100" required></div>
+                            <div><label for="fd-rate">Annual Rate (%)</label><input type="number" id="fd-rate" value="5.2" min="0.01" max="20" step="0.01" required></div>
+                            <div><label for="fd-term">Term (Months)</label><input type="number" id="fd-term" value="60" min="1" max="120" required></div>
+                            <div style="grid-column: span 1 / auto; align-self: end;"><button type="submit" class="btn btn-primary" style="width: 100%;">Calculate</button></div>
+                        </form>
+                        <div id="fd-calc-output" class="calculator-output" style="display:none;"></div>
+                        <button id="fd-pdf-btn" class="btn btn-secondary mt-2" style="display:none;">Generate PDF Report</button>
+                    </div>
+
+                </section>
+            `;
+
+            // Add event listeners
+            document.getElementById('savings-calc-form').addEventListener('submit', handleSavingsCalc);
+            document.getElementById('fd-calc-form').addEventListener('submit', handleFDCalc);
+        }
+
+        function handleSavingsCalc(e) {
+            e.preventDefault();
+            const P = parseFloat(document.getElementById('initial-deposit').value);
+            const PMT = parseFloat(document.getElementById('monthly-deposit').value);
+            const r = parseFloat(document.getElementById('annual-rate').value) / 100;
+            const t = parseFloat(document.getElementById('years').value);
+
+            if (isNaN(P) || isNaN(PMT) || isNaN(r) || isNaN(t) || P < 0 || PMT < 0 || r <= 0 || t <= 0) {
+                document.getElementById('savings-calc-output').innerHTML = '<p style="color:red;">Please enter valid positive numbers for all fields.</p>';
+                document.getElementById('savings-calc-output').style.display = 'block';
+                document.getElementById('savings-pdf-btn').style.display = 'none';
+                return;
+            }
+
+            const n = 12; // Compounding frequency (monthly)
+            const nt = n * t;
+            const i = r / n;
+
+            // Future Value of a Series (Annuity)
+            const fv_annuity = PMT * ((Math.pow(1 + i, nt) - 1) / i) * (1 + i); // Annuity Due (deposit at start of month)
+            // Future Value of a Lump Sum
+            const fv_lumpsum = P * Math.pow(1 + i, nt);
+
+            const finalAmount = fv_lumpsum + fv_annuity;
+            const totalPrincipal = P + (PMT * nt);
+            const totalInterest = finalAmount - totalPrincipal;
+
+            const output = document.getElementById('savings-calc-output');
+            output.innerHTML = `
+                <p><strong>Initial Principal:</strong> ${formatCurrency(P)}</p>
+                <p><strong>Total Deposits:</strong> ${formatCurrency(totalPrincipal)}</p>
+                <p><strong>Total Interest Earned:</strong> <span class="gold-text">${formatCurrency(totalInterest)}</span></p>
+                <p><strong>Final Projected Value:</strong> <span class="navy-text" style="font-size: 1.5em;">${formatCurrency(finalAmount)}</span></p>
+                <p style="font-size: 0.9em; margin-top: 10px;">*Calculation assumes monthly compounding and deposits at the beginning of the month.</p>
+            `;
+            output.style.display = 'block';
+
+            // Show PDF button and set up print simulation
+            document.getElementById('savings-pdf-btn').style.display = 'inline-block';
+            document.getElementById('savings-pdf-btn').onclick = () => simulatePDFReport('Savings Growth Projection', {
+                P: formatCurrency(P), PMT: formatCurrency(PMT), r: (r * 100).toFixed(2) + '%', t: t + ' Years',
+                finalAmount: formatCurrency(finalAmount), totalInterest: formatCurrency(totalInterest)
+            });
+        }
+
+        function handleFDCalc(e) {
+            e.preventDefault();
+            const P = parseFloat(document.getElementById('fd-principal').value);
+            const r = parseFloat(document.getElementById('fd-rate').value) / 100;
+            const m = parseFloat(document.getElementById('fd-term').value);
+
+            if (isNaN(P) || isNaN(r) || isNaN(m) || P <= 0 || r <= 0 || m <= 0) {
+                document.getElementById('fd-calc-output').innerHTML = '<p style="color:red;">Please enter valid positive numbers for all fields.</p>';
+                document.getElementById('fd-calc-output').style.display = 'block';
+                document.getElementById('fd-pdf-btn').style.display = 'none';
+                return;
+            }
+
+            const n = 4; // Compounding frequency (quarterly is common for FD)
+            const t = m / 12;
+
+            // Compound Interest Formula: A = P(1 + r/n)^(nt)
+            const finalAmount = P * Math.pow(1 + (r / n), (n * t));
+            const totalInterest = finalAmount - P;
+
+            const output = document.getElementById('fd-calc-output');
+            output.innerHTML = `
+                <p><strong>Principal:</strong> ${formatCurrency(P)}</p>
+                <p><strong>Interest Earned:</strong> <span class="gold-text">${formatCurrency(totalInterest)}</span></p>
+                <p><strong>Final Maturity Value:</strong> <span class="navy-text" style="font-size: 1.5em;">${formatCurrency(finalAmount)}</span></p>
+                <p style="font-size: 0.9em; margin-top: 10px;">*Calculation assumes quarterly compounding over ${t.toFixed(2)} years.</p>
+            `;
+            output.style.display = 'block';
+
+            // Show PDF button and set up print simulation
+            document.getElementById('fd-pdf-btn').style.display = 'inline-block';
+            document.getElementById('fd-pdf-btn').onclick = () => simulatePDFReport('Fixed Deposit Return Projection', {
+                P: formatCurrency(P), r: (r * 100).toFixed(2) + '%', m: m + ' Months',
+                finalAmount: formatCurrency(finalAmount), totalInterest: formatCurrency(totalInterest)
+            });
+        }
+
+        function simulatePDFReport(title, data) {
+            const reportContent = `
+                <div class="printable-statement-container">
+                    <h1>SWISS BANK (FICTIONAL)</h1>
+                    <h2>Financial Projection Report: ${title}</h2>
+                    <p style="margin-top: 10px;"><strong>Report Date:</strong> ${new Date().toLocaleDateString()}</p>
+                    <p style="margin-bottom: 20px;">This report is a projection for informational purposes only. The projected values are not guaranteed.</p>
+
+                    <h3 style="margin-top: 20px;">Input Parameters:</h3>
+                    <table>
+                        ${Object.keys(data).filter(key => key.toLowerCase().includes('amount') || key.toLowerCase().includes('principal') || key.toLowerCase().includes('deposit') || key.toLowerCase().includes('rate') || key.toLowerCase().includes('years') || key.toLowerCase().includes('months')).map(key => `
+                            <tr><td><strong>${key.replace(/([A-Z])/g, ' $1').trim()}:</strong></td><td>${data[key]}</td></tr>
+                        `).join('')}
+                    </table>
+
+                    <h3 style="margin-top: 20px;">Projected Results:</h3>
+                    <table>
+                        ${Object.keys(data).filter(key => key.toLowerCase().includes('final') || key.toLowerCase().includes('interest')).map(key => `
+                            <tr><td><strong>${key.replace(/([A-Z])/g, ' $1').trim()}:</strong></td><td>${data[key]}</td></tr>
+                        `).join('')}
+                    </table>
+
+                    <div class="disclaimer-print">
+                        *** EDUCATIONAL PROJECT NOTICE *** This report is generated by the Fictional Swiss Bank website and is for educational use only.
+                    </div>
+                </div>
+            `;
+
+            const printWindow = window.open('data:text/html,' + encodeURIComponent(reportContent), '_blank');
+            printWindow.onload = () => {
+                const styleEl = printWindow.document.createElement('style');
+                styleEl.textContent = document.querySelector('style').innerHTML;
+                printWindow.document.head.appendChild(styleEl);
+                printWindow.print();
+            };
+        }
+
+        // --- 5. GULLAK VS BANK COMPARISON PAGE ---
+        function renderComparisonPage() {
+            CONTENT_AREA.innerHTML = `
+                <section class="container">
+                    <h2>Gullak (Piggy-Bank) vs Swiss Bank Savings Account</h2>
+                    <p class="mb-3">An interactive tool comparing the growth of simple, non-interest-bearing savings (like a piggy bank) versus a high-yield savings account.</p>
+
+                    <div class="card mb-3">
+                        <h3>Comparison Tool</h3>
+                        <form id="comparison-form" class="grid-3" style="grid-template-columns: 1fr 1fr 1fr;">
+                            <div><label for="comp-monthly-deposit">Monthly Deposit ($)</label><input type="number" id="comp-monthly-deposit" value="100" min="1" required></div>
+                            <div><label for="comp-months">Expected Months</label><input type="number" id="comp-months" value="36" min="1" max="120" required></div>
+                            <div><label for="comp-apy">Bank APY (%)</label><input type="number" id="comp-apy" value="4.5" min="0.01" max="10" step="0.01" required></div>
+                            <div style="grid-column: span 3; text-align: center;"><button type="submit" class="btn btn-primary">Run Comparison</button></div>
+                        </form>
+                    </div>
+
+                    <div id="comparison-results-section" style="display:none;">
+                        <h3 class="text-center">Projected Final Results</h3>
+                        <div class="comparison-results mb-3">
+                            <div class="comparison-box">
+                                <h4>&#128055; Gullak (Piggy Bank)</h4>
+                                <p>Total Principal Deposited: <span id="gullak-principal" class="navy-text"></span></p>
+                                <p>Interest Earned: <span class="gold-text">$0.00</span></p>
+                                <p>Final Amount: <span id="gullak-final" class="final-amount"></span></p>
+                            </div>
+                            <div class="comparison-box">
+                                <h4>&#9733; Swiss Bank Savings</h4>
+                                <p>Total Principal Deposited: <span id="bank-principal" class="navy-text"></span></p>
+                                <p>Interest Earned: <span id="bank-interest" class="gold-text"></span></p>
+                                <p>Final Amount: <span id="bank-final" class="final-amount"></span></p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-center">Growth Curve</h3>
+                        <div class="card mb-3"><canvas id="gullak-chart" width="800" height="400" role="img" aria-label="Line chart comparing Gullak vs Bank savings growth."></canvas></div>
+
+                        <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                            <div class="card" style="border-left-color: red;">
+                                <h4>Pros/Cons: Gullak</h4>
+                                <ul>
+                                    <li><strong>Pro:</strong> Zero risk, immediate access.</li>
+                                    <li><strong>Con:</strong> No interest (0% APY).</li>
+                                    <li><strong>Con:</strong> Limited security.</li>
+                                    <li><strong>Con:</strong> Principal-only growth.</li>
+                                </ul>
+                            </div>
+                            <div class="card" style="border-left-color: green;">
+                                <h4>Pros/Cons: Swiss Bank Savings</h4>
+                                <ul>
+                                    <li><strong>Pro:</strong> Interest compounds monthly.</li>
+                                    <li><strong>Pro:</strong> High security and reporting.</li>
+                                    <li><strong>Pro:</strong> Access to other products.</li>
+                                    <li><strong>Con:</strong> Potential withdrawal restrictions/fees apply.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+            document.getElementById('comparison-form').addEventListener('submit', handleComparisonCalc);
+        }
+
+        function handleComparisonCalc(e) {
+            e.preventDefault();
+            const PMT = parseFloat(document.getElementById('comp-monthly-deposit').value);
+            const months = parseInt(document.getElementById('comp-months').value);
+            const r = parseFloat(document.getElementById('comp-apy').value) / 100;
+
+            if (isNaN(PMT) || isNaN(months) || isNaN(r) || PMT <= 0 || months <= 0 || r <= 0) {
+                alert('Please enter valid positive numbers.');
+                return;
+            }
+
+            const totalPrincipal = PMT * months;
+
+            // Gullak Calculation (0% interest)
+            const gullakFinal = totalPrincipal;
+
+            // Bank Calculation (Monthly compounding annuity due)
+            const n = 12; // Compounding frequency (monthly)
+            const nt = months;
+            const i = r / n;
+
+            let bankFinal = 0;
+            let growthData = [];
+            let currentBalance = 0;
+
+            for (let m = 1; m <= months; m++) {
+                currentBalance += PMT; // Deposit at start of month
+                if (m % (12 / n) === 0) { // Simulate monthly interest accrual
+                    currentBalance *= (1 + i);
+                }
+                growthData.push(currentBalance);
+            }
+            bankFinal = currentBalance;
+            const bankInterest = bankFinal - totalPrincipal;
+
+            document.getElementById('gullak-principal').textContent = formatCurrency(totalPrincipal);
+            document.getElementById('gullak-final').textContent = formatCurrency(gullakFinal);
+
+            document.getElementById('bank-principal').textContent = formatCurrency(totalPrincipal);
+            document.getElementById('bank-interest').textContent = formatCurrency(bankInterest);
+            document.getElementById('bank-final').textContent = formatCurrency(bankFinal);
+
+            document.getElementById('comparison-results-section').style.display = 'block';
+
+            drawComparisonChart(months, bankData, totalPrincipal);
+        }
+
+        function drawComparisonChart(months, bankData, gullakTotal) {
+            const canvas = document.getElementById('gullak-chart');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = 50;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, width, height);
+
+            // Determine max value for Y-axis
+            const maxValue = Math.max(bankData[bankData.length - 1] * 1.1, gullakTotal * 1.1, 100);
+
+            // X-axis (Months)
+            ctx.beginPath();
+            ctx.moveTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.strokeStyle = '#ccc';
+            ctx.stroke();
+
+            // Y-axis (Value)
+            ctx.beginPath();
+            ctx.moveTo(padding, height - padding);
+            ctx.lineTo(padding, padding);
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = varCSS('--color-text-dark');
+            ctx.font = '10px var(--font-family-sans)';
+            ctx.textAlign = 'center';
+            ctx.fillText('Months', width / 2, height - 5);
+            ctx.save();
+            ctx.translate(10, height / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Amount (USD)', 0, 0);
+            ctx.restore();
+
+            // X-axis markers (every 12 months)
+            const stepX = (width - 2 * padding) / months;
+            for (let i = 0; i <= months; i++) {
+                if (i % 12 === 0) {
+                    const x = padding + i * stepX;
+                    ctx.fillText(i, x, height - padding + 15);
+                }
+            }
+
+            // Y-axis markers (4 divisions)
+            const stepY = (height - 2 * padding) / 4;
+            for (let i = 0; i <= 4; i++) {
+                const y = height - padding - i * stepY;
+                const value = (maxValue * i / 4);
+                ctx.fillText(formatCurrency(value).replace('$', ''), padding - 10, y + 3);
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(padding + 5, y);
+                ctx.strokeStyle = '#ccc';
+                ctx.stroke();
+            }
+
+            // --- Draw Gullak Line (Flat Principal Growth) ---
+            ctx.beginPath();
+            ctx.moveTo(padding, height - padding);
+            ctx.strokeStyle = varCSS('--color-slate');
+            ctx.lineWidth = 2;
+            const totalPrincipalLineY = height - padding - ((gullakTotal / maxValue) * (height - 2 * padding));
+            ctx.lineTo(width - padding, totalPrincipalLineY);
+            ctx.stroke();
+            ctx.fillText('Gullak', width - padding + 20, totalPrincipalLineY + 5);
+
+            // --- Draw Bank Line (Compound Growth) ---
+            ctx.beginPath();
+            ctx.strokeStyle = varCSS('--color-gold');
+            ctx.lineWidth = 3;
+            ctx.moveTo(padding, height - padding);
+
+            bankData.forEach((value, index) => {
+                const x = padding + (index + 1) * stepX;
+                const y = height - padding - ((value / maxValue) * (height - 2 * padding));
+                ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            ctx.fillText('Swiss Bank', width - padding + 20, height - padding - ((bankData[bankData.length - 1] / maxValue) * (height - 2 * padding)) + 5);
+        }
+
+        // Helper to get CSS variables
+        function varCSS(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        // --- 6. T&C & PRIVACY PAGE (LEGAL & KYC/SECURITY) ---
+        function renderLegalPage() {
+            const kycData = getKYCData();
+            const twoFactorEnabled = localStorage.getItem('atb_2fa_enabled') === 'true';
+
+            CONTENT_AREA.innerHTML = `
+                <section class="container">
+                    <h2>Terms & Conditions, Privacy Policy</h2>
+                    <p class="mb-3">These legal texts are for **educational project purposes only** and are fictional. They should not be used for any real-world legal context.</p>
+
+                    <div class="legal-section">
+                        <h3>Secure Verification & Security</h3>
+                        <p>Complete your mandatory 'Know Your Client' verification and review security features.</p>
+                        <hr class="mt-2 mb-2">
+
+                        <h4>Two-Factor Authentication (2FA)</h4>
+                        <p>Current Status: <strong id="2fa-status" class="navy-text">${twoFactorEnabled ? 'Enabled' : 'Disabled'}</strong></p>
+                        <button id="toggle-2fa-btn" class="btn btn-secondary">Toggle 2FA</button>
+                        <p id="2fa-otp-display" class="gold-text mt-2" style="font-weight: bold;"></p>
+
+                        <h4 class="mt-3">Client Verification (KYC)</h4>
+                        <form id="kyc-form">
+                            <div><label for="kyc-name">Full Legal Name</label><input type="text" id="kyc-name" value="${kycData ? kycData.name : ''}" required></div>
+                            <div><label for="kyc-dob">Date of Birth</label><input type="date" id="kyc-dob" value="${kycData ? kycData.dob : ''}" required></div>
+                            <div><label for="kyc-country">Country of Residency</label><input type="text" id="kyc-country" value="${kycData ? kycData.country : ''}" required></div>
+                            <div>
+                                <label for="kyc-doc-upload">Upload ID/Passport (Placeholder)</label>
+                                <input type="file" id="kyc-doc-upload" accept=".pdf,.jpg,.png" required aria-describedby="file-upload-note">
+                                <small id="file-upload-note">File is read locally only; no actual upload occurs. Base64 stored for local persistence.</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Verification</button>
+                            <p id="kyc-status" class="mt-2" role="alert" style="font-weight: bold;"></p>
+                        </form>
+                        <div id="kyc-stored-metadata" class="kyc-metadata" style="display:${kycData ? 'block' : 'none'};">
+                            <h5>Verification Metadata Stored:</h5>
+                            <p><strong>Name:</strong> ${kycData ? kycData.name : ''}</p>
+                            <p><strong>File Name:</strong> ${kycData ? kycData.fileName : ''}</p>
+                            <p><strong>File Size (Bytes):</strong> ${kycData ? kycData.fileSize : ''}</p>
+                            <p style="font-size: 0.8em; color: red;">Document data is simulated and stored in browser's local storage.</p>
+                        </div>
+
+                        <h4 class="mt-3">Secure Messaging</h4>
+                        <div id="secure-messages-area" class="card" style="max-height: 300px; overflow-y: scroll; border-left-color: var(--color-navy);">
+                            ${getSecureMessages().map(msg => `
+                                <div style="border-bottom: 1px dashed #eee; padding: 5px 0;">
+                                    <small class="gold-text">${msg.timestamp} - ${msg.sender}:</small>
+                                    <p style="margin: 0;">${msg.content}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <form id="send-message-form" class="mt-2" style="gap: 5px;">
+                            <input type="text" id="message-content" placeholder="Type message to support" required>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="legal-section">
+                        <h3>Terms & Conditions (Fictional)</h3>
+                        <h4>1. Scope of Services</h4>
+                        <p>Swiss Bank (Fictional) provides simulated financial services solely for educational and software demonstration purposes. No real monetary transactions are processed. All account data is stored locally in the user's browser for the project.</p>
+                        <h4>2. Fees and Charges (Sample Table)</h4>
+                        <p>Fictional fees are indicative:</p>
+                        <table class="fee-table">
+                            <thead><tr><th>Service</th><th>Fee</th><th>Notes</th></tr></thead>
+                            <tbody>
+                                <tr><td>Account Maintenance</td><td>$10.00/mo</td><td>Waived for Senior/Minor schemes.</td></tr>
+                                <tr><td>International Transfer</td><td>$25.00/tx</td><td>Standard rate.</td></tr>
+                                <tr><td>Early FD Withdrawal</td><td>3% of Principal</td><td>Penalty for early breakage.</td></tr>
+                            </tbody>
+                        </table>
+                        <h4>3. Governing Law and Dispute Resolution</h4>
+                        <p>The operation of this project is governed by the laws of the **Fictional Canton of Demo Jurisdiction**. Any disputes should be addressed to the project's creator, not a real judicial body.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h3>Privacy Policy (Fictional Data)</h3>
+                        <h4>1. Data Protection and Collection</h4>
+                        <p>All "personal data" collected (Name, DOB, File Metadata) is purely fictional and is stored exclusively in your browser's <span class="gold-text">localStorage</span>. The data does not leave your machine. Upon clicking 'Reset Data', all this data is permanently erased from your local browser storage.</p>
+                        <h4>2. Analytics and Cookies</h4>
+                        <p>We use cookies to store your preference settings (like language and cookie consent flag). No real-world tracking or external analytics integration is present.</p>
+                        <h4>3. Contact Information (Fictional)</h4>
+                        <p>For any inquiries regarding this project, please use the Contact page form or email: <a href="mailto:info@swissbank.ch">info@swissbank.ch</a> (fictional address).</p>
+                    </div>
+                </section>
+            `;
+
+            document.getElementById('kyc-form').addEventListener('submit', handleKYCSubmit);
+            document.getElementById('toggle-2fa-btn').addEventListener('click', toggle2FA);
+            document.getElementById('send-message-form').addEventListener('submit', handleSendMessage);
+            update2FAStatus();
+        }
+
+        function handleKYCSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('kyc-name').value;
+            const dob = document.getElementById('kyc-dob').value;
+            const country = document.getElementById('kyc-country').value;
+            const fileInput = document.getElementById('kyc-doc-upload');
+            const statusEl = document.getElementById('kyc-status');
+            const metadataEl = document.getElementById('kyc-stored-metadata');
+
+            if (!fileInput.files.length) {
+                statusEl.textContent = 'Error: Please select a file for verification.';
+                statusEl.style.color = 'red';
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = (event) => {
+                // Store metadata and a small sample of the base64 content
+                const kycData = {
+                    name,
+                    dob,
+                    country,
+                    fileName: file.name,
+                    fileSize: file.size,
+                    fileType: file.type,
+                    fileBase64Sample: event.target.result.substring(0, 100) + '...'
+                };
+                saveKYCData(kycData);
+
+                statusEl.textContent = 'Success! Verification data (metadata + file sample) stored locally.';
+                statusEl.style.color = 'green';
+
+                metadataEl.innerHTML = `
+                    <h5>Verification Metadata Stored:</h5>
+                    <p><strong>Name:</strong> ${kycData.name}</p>
+                    <p><strong>DOB:</strong> ${kycData.dob}</p>
+                    <p><strong>File Name:</strong> ${kycData.fileName}</p>
+                    <p><strong>File Size (Bytes):</strong> ${kycData.fileSize}</p>
+                    <p style="font-size: 0.8em; color: red;">Document data is simulated and stored in browser's local storage.</p>
+                `;
+                metadataEl.style.display = 'block';
+            };
+
+            // Read as Data URL to get base64 string
+            reader.readAsDataURL(file);
+        }
+
+        function toggle2FA() {
+            const isEnabled = localStorage.getItem('atb_2fa_enabled') === 'true';
+            localStorage.setItem('atb_2fa_enabled', !isEnabled);
+            update2FAStatus();
+
+            const otpDisplay = document.getElementById('2fa-otp-display');
+            if (!isEnabled) {
+                const otp = Math.floor(100000 + Math.random() * 900000); // 6-digit OTP
+                otpDisplay.textContent = `2FA Enabled! OTP: ${otp} (Valid for 60s)`;
+                otpDisplay.style.color = 'green';
+            } else {
+                otpDisplay.textContent = '2FA Disabled.';
+                otpDisplay.style.color = varCSS('--color-gold');
+            }
+        }
+
+        function update2FAStatus() {
+            const statusEl = document.getElementById('2fa-status');
+            const isEnabled = localStorage.getItem('atb_2fa_enabled') === 'true';
+            if (statusEl) {
+                statusEl.textContent = isEnabled ? 'Enabled' : 'Disabled';
+                statusEl.style.color = isEnabled ? 'green' : 'red';
+                document.getElementById('toggle-2fa-btn').textContent = isEnabled ? 'Disable 2FA' : 'Enable 2FA';
+            }
+        }
+
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const messageInput = document.getElementById('message-content');
+            const content = messageInput.value.trim();
+
+            if (!content) return;
+
+            const messages = getSecureMessages();
+            const newMessage = {
+                id: messages.length + 1,
+                sender: 'Client',
+                content: content,
+                timestamp: new Date().toLocaleString()
+            };
+            messages.push(newMessage);
+            saveSecureMessages(messages);
+
+            // Simulate a reply
+            messages.push({
+                id: messages.length + 1,
+                sender: 'Support',
+                content: `(Reply to "${content.substring(0, 20)}...") Thank you for your inquiry. An advisor will be in touch shortly.`,
+                timestamp: new Date().toLocaleString()
+            });
+            saveSecureMessages(messages);
+
+            // Re-render the legal page to update the message area
+            renderLegalPage();
+            messageInput.value = '';
+        }
+
+        // --- 7. CONTACT & SUPPORT PAGE ---
+        function renderContactPage() {
+            const contacts = getContacts();
+
+            let ticketsHtml = contacts.map(t => `
+                <div class="support-ticket">
+                    <p><strong>Subject:</strong> ${t.subject}</p>
+                    <p><strong>Date:</strong> ${t.date} | <strong>Status:</strong> <span class="${t.status === 'Open' ? 'gold-text' : 'navy-text'}">${t.status}</span></p>
+                </div>
+            `).join('');
+
+            CONTENT_AREA.innerHTML = `
+                <section class="container">
+                    <h2>Contact & Support</h2>
+                    <p class="mb-3">Use this form to submit a support inquiry. Data is stored locally as a support ticket.</p>
+
+                    <div class="card mb-3">
+                        <h3>Contact Form</h3>
+                        <form id="contact-form">
+                            <div><label for="contact-name">Your Name</label><input type="text" id="contact-name" required></div>
+                            <div><label for="contact-email">Your Email</label><input type="email" id="contact-email" required></div>
+                            <div><label for="contact-subject">Subject</label><input type="text" id="contact-subject" required></div>
+                            <div><label for="contact-message">Message</label><textarea id="contact-message" rows="4" required></textarea></div>
+                            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                            <p id="contact-status" class="mt-2" role="alert" style="font-weight: bold;"></p>
+                        </form>
+                    </div>
+
+                    <div class="card mb-3">
+                        <h3>Recent Support Tickets</h3>
+                        <div id="mock-tickets-list">
+                            ${ticketsHtml || '<p>No support tickets submitted yet.</p>'}
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Find a Branch</h3>
+                        <p>Locate our fictional branch network within Switzerland.</p>
+                        ${renderSwissMapSVG()}
+                        <div id="branch-info" class="branch-info" style="display: none;"></div>
+                    </div>
+                </section>
+            `;
+
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmit);
+            setupBranchMarkers();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+            const statusEl = document.getElementById('contact-status');
+
+            const contacts = getContacts();
+            const newTicket = {
+                id: contacts.length + 1,
+                date: new Date().toISOString().split('T')[0],
+                name: name,
+                subject: subject,
+                message: message,
+                status: 'Open'
+            };
+            contacts.push(newTicket);
+            saveContacts(contacts);
+
+            // Re-render contact page to show new ticket
+            renderContactPage();
+            statusEl.textContent = `Ticket submitted! Reference ID: #${newTicket.id}.`;
+            statusEl.style.color = 'green';
+        }
+
+        function renderSwissMapSVG() {
+            // Fictional coordinates for branch markers on a simplified Switzerland map SVG.
+            // Simplified SVG of Switzerland outline (Path data is highly simplified and not precise for production)
+            const mapPath = "M 500 50 L 520 70 L 510 100 L 480 120 L 450 110 L 400 150 L 350 130 L 300 160 L 250 150 L 200 170 L 150 150 L 100 200 L 50 150 L 80 120 L 100 80 L 150 50 L 200 80 L 250 50 L 300 20 L 350 50 L 400 30 L 450 40 Z";
+
+            const branches = [
+                { id: 1, name: 'Zürich Central Branch', x: 400, y: 70, address: 'Bahnhofstrasse 1, 8001 Zürich' },
+                { id: 2, name: 'Genève Lac Branch', x: 150, y: 140, address: 'Rue du Rhône 10, 1204 Genève' },
+                { id: 3, name: 'Ticino Sud Branch', x: 450, y: 200, address: 'Via Nassa 25, 6900 Lugano' }
+            ];
+
+            const markers = branches.map(b => `
+                <circle cx="${b.x}" cy="${b.y}" r="5" class="branch-marker" data-branch-id="${b.id}" aria-label="Branch: ${b.name}" tabindex="0">
+                    <title>${b.name}</title>
+                </circle>
+            `).join('');
+
+            return `
+                <svg id="swiss-map-svg" viewBox="0 0 550 250" role="application">
+                    <path d="${mapPath}" fill="#ddd" stroke="#999" stroke-width="2" aria-label="Simplified Map of Switzerland"/>
+                    ${markers}
+                </svg>
+            `;
+        }
+
+        function setupBranchMarkers() {
+            const branches = [
+                { id: 1, name: 'Zürich Central Branch', x: 400, y: 70, address: 'Bahnhofstrasse 1, 8001 Zürich', hours: 'Mon-Fri: 9:00 - 17:00' },
+                { id: 2, name: 'Genève Lac Branch', x: 150, y: 140, address: 'Rue du Rhône 10, 1204 Genève', hours: 'Mon-Fri: 9:30 - 17:30' },
+                { id: 3, name: 'Ticino Sud Branch', x: 450, y: 200, address: 'Via Nassa 25, 6900 Lugano', hours: 'Mon-Fri: 8:30 - 16:30' }
+            ];
+            const infoDiv = document.getElementById('branch-info');
+
+            document.querySelectorAll('.branch-marker').forEach(marker => {
+                marker.addEventListener('click', (e) => {
+                    const branchId = parseInt(e.target.getAttribute('data-branch-id'));
+                    const branch = branches.find(b => b.id === branchId);
+                    if (branch) {
+                        infoDiv.innerHTML = `
+                            <h4>${branch.name}</h4>
+                            <p><strong>Address:</strong> ${branch.address}</p>
+                            <p><strong>Hours:</strong> ${branch.hours}</p>
+                            <p style="font-size: 0.8em; color: red;">This is a fictional branch location.</p>
+                        `;
+                        infoDiv.style.display = 'block';
+                    }
+                });
+            });
+        }
+
+        // --- DATA RESET MODAL ---
+        function openResetModal() {
+            document.getElementById('reset-modal').style.display = 'block';
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').style.display = 'none';
+        }
+
+        function setupResetModalListeners() {
+            document.getElementById('reset-confirm').addEventListener('click', resetDemoData);
+            document.getElementById('reset-cancel').addEventListener('click', closeResetModal);
+            document.getElementById('reset-demo-footer').addEventListener('click', (e) => { e.preventDefault(); openResetModal(); });
+        }
+
+        // --- SESSION TIMEOUT MOCK ---
+        function setupTimeoutMock() {
+            document.getElementById('session-timeout-mock').addEventListener('click', (e) => {
+                e.preventDefault();
+                const timeoutModal = document.getElementById('timeout-modal');
+                timeoutModal.style.display = 'block';
+
+                // Simple countdown simulation
+                let countdown = 10;
+                const timer = setInterval(() => {
+                    countdown--;
+                    const p = timeoutModal.querySelector('p:first-of-type');
+                    p.textContent = `Your secure session will expire in ${countdown} seconds due to inactivity. Please click 'Stay Logged In' to continue.`;
+                    if (countdown <= 0) {
+                        clearInterval(timer);
+                        p.textContent = `Session Expired! Reloading...`;
+                        setTimeout(() => {
+                            timeoutModal.style.display = 'none';
+                            navigate(null, 'home');
+                        }, 1000);
+                    }
+                }, 1000);
+
+                // Dismiss button stops the countdown
+                document.getElementById('timeout-dismiss').onclick = () => {
+                    clearInterval(timer);
+                    timeoutModal.style.display = 'none';
+                };
+            });
+        }
+
+        // --- COOKIE BANNER ---
+        function setupCookieBanner() {
+            const consent = getCookieConsent();
+            const banner = document.getElementById('cookie-banner');
+
+            if (!consent) {
+                banner.style.display = 'flex';
+            }
+
+            document.getElementById('cookie-accept').addEventListener('click', () => {
+                setCookieConsent('accepted');
+                banner.style.display = 'none';
+                console.log('Analytics: ENABLED');
+            });
+
+            document.getElementById('cookie-decline').addEventListener('click', () => {
+                setCookieConsent('declined');
+                banner.style.display = 'none';
+                console.log('Analytics: DISABLED');
+            });
+        }
+
+        // --- LANGUAGE TOGGLE (Header Nav Only) ---
+        function setupLanguageToggle() {
+            const langToggle = document.getElementById('lang-toggle');
+            langToggle.addEventListener('change', (e) => {
+                const lang = e.target.value;
+                document.querySelectorAll('#nav-list a').forEach(a => {
+                    const translation = a.getAttribute(`data-${lang}`);
+                    if (translation) {
+                        a.textContent = translation;
+                    }
+                });
+            });
+        }
+
+        // --- PRESENTATION MODE ---
+        function setupPresentationMode() {
+            const isPresentationMode = localStorage.getItem('atb_presentation_mode') === 'true';
+            if (isPresentationMode) {
+                document.body.classList.add('presentation-mode');
+            }
+
+            PRESENTATION_MODE_TOGGLE.addEventListener('click', () => {
+                document.body.classList.toggle('presentation-mode');
+                const newState = document.body.classList.contains('presentation-mode');
+                localStorage.setItem('atb_presentation_mode', newState);
+            });
+        }
+
+        // --- KEYBOARD SHORTCUTS ---
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                // Ctrl+Shift+R (Cmd+Shift+R) for Data Reset
+                if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'R') {
+                    e.preventDefault();
+                    openResetModal();
+                }
+            });
+        }
+
+        // --- MOBILE MENU ---
+        function setupMobileMenu() {
+            MOBILE_MENU_BTN.addEventListener('click', () => {
+                const isExpanded = MAIN_NAV.classList.toggle('active');
+                MOBILE_MENU_BTN.setAttribute('aria-expanded', isExpanded);
+            });
+        }
+
+        /**
+         * Initialization
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup general listeners
+            setupResetModalListeners();
+            setupCookieBanner();
+            setupLanguageToggle();
+            setupPresentationMode();
+            setupKeyboardShortcuts();
+            setupMobileMenu();
+            setupTimeoutMock();
+
+            // Initial routing
+            window.addEventListener('hashchange', handleHashChange);
+            handleHashChange(); // Load initial page based on hash or default
+        });
+    </script>
+</body>
+</html>
